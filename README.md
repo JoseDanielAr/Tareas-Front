@@ -1,16 +1,80 @@
-# React + Vite
+# Tareas App — Full Stack (Flask + React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+API REST construida con Flask y SQLite, con frontend en React + Vite. 
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requisitos previos
 
-## React Compiler
+- Python 3.11+
+- Node.js 18+
+- Git
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 1. Clonar el repositorio
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+git clone https://github.com/TU_USUARIO/Tareas-API.git
+git clone https://github.com/TU_USUARIO/Tareas-Front.git
+```
+
+---
+
+## 2. Correr el backend
+
+```bash
+cd Tareas-API
+
+# Crear y activar el entorno virtual
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+# Mac/Linux
+source venv/bin/activate
+
+# Instalar dependencias
+pip install -r requirements.txt
+
+# Correr el servidor
+python app.py
+```
+
+La API quedará disponible en `http://127.0.0.1:5000`
+
+### Endpoints disponibles
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | /tasks | Listar todas las tareas |
+| GET | /tasks/\<id\> | Obtener una tarea |
+| POST | /tasks | Crear una tarea |
+| PUT | /tasks/\<id\> | Actualizar una tarea |
+| DELETE | /tasks/\<id\> | Eliminar una tarea |
+
+---
+
+## 3. Correr el frontend
+
+```bash
+cd Tareas-Front
+
+# Crear el archivo de variables de entorno
+echo VITE_API_URL=http://127.0.0.1:5000 > .env
+
+# Instalar dependencias
+npm install
+
+# Correr el servidor de desarrollo
+npm run dev
+```
+
+El frontend quedará disponible en `http://localhost:5173`
+
+---
+
+## 4. Links de producción
+
+- **Frontend (Vercel):** https://tareas-front.vercel.app
+- **Backend (Render):** https://tareas-saiw.onrender.com
